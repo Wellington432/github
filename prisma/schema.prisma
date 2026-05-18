@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TicketLog {
+  id           Int      @id @default(autoincrement())
+  glpiTicketId Int
+  phone        String
+  name         String
+  schoolCode   String
+  description  String
+  createdAt    DateTime @default(now())
+}
